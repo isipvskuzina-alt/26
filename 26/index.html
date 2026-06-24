@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- ===== META ИНФОРМАЦИЯ ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Многошаговая анкета</title>
+    
+    <!-- ===== ПОДКЛЮЧЕНИЕ СТИЛЕЙ ===== -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1>📋 Многошаговая анкета</h1>
+        
+        <!-- Прогресс-бар -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step active" data-step="0">1</div>
+                <div class="step" data-step="1">2</div>
+                <div class="step" data-step="2">3</div>
+                <div class="step" data-step="3">4</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Шаг 1: Личная информация -->
+        <div class="form-step active" data-step="0">
+            <h2>Шаг 1: Личная информация</h2>
+            <div class="field">
+                <label for="fullName">Полное имя:</label>
+                <input type="text" id="fullName" placeholder="Иван Петров">
+            </div>
+            <div class="field">
+                <label for="age">Возраст:</label>
+                <input type="number" id="age" placeholder="25" min="1" max="120">
+            </div>
+            <div class="field">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="ivan@mail.ru">
+            </div>
+            <div class="field">
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" placeholder="+7 999 123-45-67">
+            </div>
+            <button class="next-btn" onclick="nextStep()">Далее →</button>
+        </div>
+
+        <!-- Шаг 2: Образование и работа -->
+        <div class="form-step" data-step="1" style="display:none;">
+            <h2>Шаг 2: Образование и работа</h2>
+            <div class="field">
+                <label for="education">Образование:</label>
+                <select id="education">
+                    <option value="Среднее">Среднее</option>
+                    <option value="Среднее специальное">Среднее специальное</option>
+                    <option value="Высшее">Высшее</option>
+                    <option value="Магистратура">Магистратура</option>
+                    <option value="Аспирантура">Аспирантура</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="profession">Профессия:</label>
+                <input type="text" id="profession" placeholder="Программист">
+            </div>
+            <div class="field">
+                <label for="experience">Опыт работы (лет):</label>
+                <input type="number" id="experience" placeholder="5" min="0" max="50">
+            </div>
+            <div class="field">
+                <label for="company">Компания:</label>
+                <input type="text" id="company" placeholder="ООО "ТехноСтарт"">
+            </div>
+            <div class="btn-group">
+                <button class="prev-btn" onclick="prevStep()">← Назад</button>
+                <button class="next-btn" onclick="nextStep()">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Интересы -->
+        <div class="form-step" data-step="2" style="display:none;">
+            <h2>Шаг 3: Интересы и хобби</h2>
+            <div class="field">
+                <label>Ваши интересы:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" value="Спорт"> ⚽ Спорт</label>
+                    <label><input type="checkbox" value="Музыка"> 🎵 Музыка</label>
+                    <label><input type="checkbox" value="Чтение"> 📚 Чтение</label>
+                    <label><input type="checkbox" value="Путешествия"> ✈️ Путешествия</label>
+                    <label><input type="checkbox" value="Кино"> 🎬 Кино</label>
+                    <label><input type="checkbox" value="Игры"> 🎮 Игры</label>
+                    <label><input type="checkbox" value="Кулинария"> 🍳 Кулинария</label>
+                    <label><input type="checkbox" value="Фотография"> 📷 Фотография</label>
+                </div>
+            </div>
+            <div class="field">
+                <label for="aboutMe">О себе:</label>
+                <textarea id="aboutMe" placeholder="Расскажите немного о себе..." rows="4"></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="prev-btn" onclick="prevStep()">← Назад</button>
+                <button class="next-btn" onclick="nextStep()">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Итог -->
+        <div class="form-step" data-step="3" style="display:none;">
+            <h2>Шаг 4: Проверка данных</h2>
+            <div class="summary" id="summaryContainer">
+                <p>Загрузка...</p>
+            </div>
+            <div class="btn-group">
+                <button class="prev-btn" onclick="prevStep()">← Назад</button>
+                <button class="submit-btn" onclick="submitForm()">✅ Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ПОДКЛЮЧЕНИЕ СКРИПТА ===== -->
+    <script src="script.js"></script>
+</body>
+</html>

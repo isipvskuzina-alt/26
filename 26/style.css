@@ -1,0 +1,359 @@
+/* ========================================
+   ОСНОВНЫЕ СТИЛИ
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    max-width: 600px;
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2d3436;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #2d3436;
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   ПРОГРЕСС
+   ======================================== */
+
+.progress-container {
+    margin-bottom: 25px;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.step {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #dfe6e9;
+    color: #636e72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.step.active {
+    background: #6c5ce7;
+    color: white;
+    transform: scale(1.1);
+}
+
+.step.done {
+    background: #00b894;
+    color: white;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #dfe6e9;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c5ce7, #00b894);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* ========================================
+   ФОРМА (Шаги)
+   ======================================== */
+
+.form-step {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* ========================================
+   СВОЙСТВА ДЛЯ ОТОБРАЖЕНИЯ
+   ======================================== */
+
+/* 
+   display: none - элемент невидим и не занимает место
+   visibility: hidden - элемент невидим, но занимает место
+   opacity: 0 - элемент прозрачен, но занимает место и с ним можно взаимодействовать
+   overflow - управляет переполнением
+*/
+
+/* display: none — скрываем шаги по умолчанию */
+.form-step {
+    display: none; /* Элемент полностью скрыт */
+}
+
+.form-step.active {
+    display: block; /* Показываем активный шаг */
+}
+
+/* visibility: hidden — для элементов, которые должны сохранять место */
+.hidden-visibility {
+    visibility: hidden; /* Не виден, но место занимает */
+}
+
+/* opacity — для плавного появления */
+.form-step {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.form-step.active {
+    opacity: 1;
+}
+
+/* overflow — для контейнера с большим содержимым */
+.checkbox-group {
+    max-height: 200px;
+    overflow-y: auto; /* Скролл при переполнении */
+    padding-right: 8px;
+}
+
+/* ========================================
+   ПОЛЯ ФОРМЫ
+   ======================================== */
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 5px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #6c5ce7;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+/* ========================================
+   ЧЕКБОКСЫ
+   ======================================== */
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 14px;
+    color: #2d3436;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.checkbox-group label:hover {
+    background: #f0f2f5;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6c5ce7;
+    cursor: pointer;
+}
+
+/* ========================================
+   КНОПКИ
+   ======================================== */
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.btn-group button {
+    flex: 1;
+}
+
+.next-btn,
+.prev-btn,
+.submit-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.next-btn {
+    background: #6c5ce7;
+    color: white;
+}
+
+.next-btn:hover {
+    background: #5a4bd1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.prev-btn {
+    background: #dfe6e9;
+    color: #2d3436;
+}
+
+.prev-btn:hover {
+    background: #b2bec3;
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    background: #00b894;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #00a381;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4);
+}
+
+/* ========================================
+   ИТОГ
+   ======================================== */
+
+.summary {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item .label {
+    font-weight: 600;
+    color: #636e72;
+}
+
+.summary-item .value {
+    color: #2d3436;
+    text-align: right;
+}
+
+/* ========================================
+   АНИМАЦИИ
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ
+   ======================================== */
+
+@media (max-width: 500px) {
+    .app {
+        padding: 20px;
+    }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    .step {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+}
